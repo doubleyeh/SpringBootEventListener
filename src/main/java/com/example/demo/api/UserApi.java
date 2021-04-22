@@ -31,29 +31,33 @@ public class UserApi {
 
     @LogAnnotation
     @PostMapping(value = "/register")
-    public ResponseEntity<Object> register(@Validated User user){
-        user.setId(System.currentTimeMillis()+"");
+    public ResponseEntity<Object> register(@Validated User user) {
+        user.setId(System.currentTimeMillis() + "");
         System.out.println("UserApi->register执行完成");
         return ResponseEntity.ok(user);
     }
 
     @GetMapping
     public List<User2> getList() {
-        Specification<User2> specification=new Specification<User2>() {
+        Specification<User2> specification = new Specification<User2>() {
             @Override
             public Predicate toPredicate(Root<User2> root, CriteriaQuery<?> criteriaQuery, CriteriaBuilder criteriaBuilder) {
-                List<Predicate> listAnd=new ArrayList<>(); //组装and语句
-                listAnd.add(criteriaBuilder.equal(root.get("age"), 24)); //年龄
+                //封装and语句
+                List<Predicate> listAnd = new ArrayList<>();
+                //这里是hql，所以root.get(),方法里面必须是对应的实体属性
+                listAnd.add(criteriaBuilder.equal(root.get("age").as(Integer.class), 24));
+                Predicate[] array_and = new Predicate[listAnd.size()];
+                Predicate Pre_And = criteriaBuilder.and(listAnd.toArray(array_and));
 
-                Predicate predicateAnd = criteriaBuilder.and(listAnd.toArray(new Predicate[listAnd.size()])); //AND查询加入查询条件
-                List<Predicate> listOr = new ArrayList<>();///组装or语句
-
-                //爱好多选 用OR链接
-                listOr.add(criteriaBuilder.equal(root.get("name"), "Mok"));
-                listOr.add(criteriaBuilder.equal(root.get("name"), "Billie"));
-
-                Predicate predicateOR = criteriaBuilder.or(listOr.toArray(new Predicate[listOr.size()])); //OR查询加入查询条件
-                return criteriaQuery.where(predicateAnd,predicateOR).getRestriction();
+                //封装or语句
+                List<Predicate> listOr = new ArrayList<>();
+                Predicate orAnd = criteriaBuilder.and(criteriaBuilder.equal(root.get("name").as(String.class), "Mok"),
+                        criteriaBuilder.equal(root.get("id").as(Integer.class), 6));
+                listOr.add(orAnd);
+                listOr.add(criteriaBuilder.equal(root.get("name").as(String.class), "Billie"));
+                Predicate[] arrayOr = new Predicate[listOr.size()];
+                Predicate Pre_Or = criteriaBuilder.or(listOr.toArray(arrayOr));
+                return criteriaQuery.where(Pre_And, Pre_Or).getRestriction();
             }
         };
 
