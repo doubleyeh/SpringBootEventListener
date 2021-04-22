@@ -1,7 +1,6 @@
 package com.example.demo.aspect;
 
 import com.example.demo.entity.SysLog;
-import com.example.demo.entity.User;
 import com.example.demo.event.LogAnnotation;
 import com.example.demo.event.LogEvent;
 import com.google.gson.Gson;

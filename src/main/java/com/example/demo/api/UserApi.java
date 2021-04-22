@@ -1,11 +1,9 @@
 package com.example.demo.api;
 
 import com.example.demo.entity.User;
-import com.example.demo.entity.User2;
 import com.example.demo.event.LogAnnotation;
 import com.example.demo.repository.UserRepository;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -25,23 +23,20 @@ import java.util.List;
 @RestController
 @RequestMapping(value = "user")
 public class UserApi {
-
-
     private final UserRepository userRepository;
 
     @LogAnnotation
     @PostMapping(value = "/register")
     public ResponseEntity<Object> register(@Validated User user) {
-        user.setId(System.currentTimeMillis() + "");
         System.out.println("UserApi->register执行完成");
         return ResponseEntity.ok(user);
     }
 
     @GetMapping
-    public List<User2> getList() {
-        Specification<User2> specification = new Specification<User2>() {
+    public List<User> getList() {
+        Specification<User> specification = new Specification<User>() {
             @Override
-            public Predicate toPredicate(Root<User2> root, CriteriaQuery<?> criteriaQuery, CriteriaBuilder criteriaBuilder) {
+            public Predicate toPredicate(Root<User> root, CriteriaQuery<?> criteriaQuery, CriteriaBuilder criteriaBuilder) {
                 //封装and语句
                 List<Predicate> listAnd = new ArrayList<>();
                 //这里是hql，所以root.get(),方法里面必须是对应的实体属性
@@ -61,7 +56,7 @@ public class UserApi {
             }
         };
 
-        List<User2> list = userRepository.findAll(specification);
+        List<User> list = userRepository.findAll(specification);
 
         return list;
     }
