@@ -1,0 +1,23 @@
+logging:
+    level:
+        org:
+            hibernate: INFO
+            hibernate.type.descriptor.sql.BasicBinder: TRACE
+        root: INFO
+server:
+    port: 7900
+spring:
+    datasource:
+        data: classpath:data.sql
+        platform: h2
+        schema: classpath:schema.sql
+    jpa:
+        generate-ddl: false
+        hibernate:
+            ddl-auto: none
+        show-sql: true
+    rabbitmq:
+        host: localhost
+        password: root
+        port: 5672
+        username: root
