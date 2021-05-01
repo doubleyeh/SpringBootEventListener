@@ -18,6 +18,6 @@ spring:
         show-sql: true
     rabbitmq:
         host: localhost
-        password: root
         port: 5672
-        username: root
+        password: guest
+        username: guest

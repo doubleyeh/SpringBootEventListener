@@ -1,9 +1,12 @@
 package com.example.demo.api;
 
 import lombok.AllArgsConstructor;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @RequestMapping("rabbitmq")
@@ -15,7 +18,8 @@ public class RabbitMQApi {
     @GetMapping(value = "/helloRabbit")
     public String sendMQ(){
         for (int i = 0; i < 100; i++) {
-            rabbitTemplate.convertAndSend("myExchange1", "routingKey1", "消费者多线程");
+            String data = "("+i+")向mq发送数据" + LocalDateTime.now().toString();
+            rabbitTemplate.convertAndSend("exchangeName", "routingKey", data);
         }
         //https://blog.csdn.net/qq_32880973/article/details/98949458
         return "success";
