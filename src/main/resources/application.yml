@@ -7,10 +7,6 @@ logging:
 server:
     port: 7900
 spring:
-    datasource:
-        data: classpath:data.sql
-        platform: h2
-        schema: classpath:schema.sql
     jpa:
         generate-ddl: false
         hibernate:
@@ -21,3 +17,8 @@ spring:
         port: 5672
         password: guest
         username: guest
+    sql:
+        init:
+            data-locations: classpath:data.sql
+            platform: h2
+            schema-locations: classpath:schema.sql
