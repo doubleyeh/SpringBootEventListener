@@ -17,8 +17,11 @@ spring:
         port: 5672
         password: guest
         username: guest
+    redis:
+        redisson:
+            file: classpath:redisson.yml
     sql:
         init:
             data-locations: classpath:data.sql
-            platform: h2
             schema-locations: classpath:schema.sql
+            encoding: utf-8

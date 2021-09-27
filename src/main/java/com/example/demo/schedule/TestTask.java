@@ -15,9 +15,9 @@ public class TestTask {
     @Autowired
     private TestProducer producer;
 
-    @Scheduled(cron = "0/5 * * * * ?")
+    //@Scheduled(cron = "0/5 * * * * ?")
     private void test1(){
         //System.out.println("执行任务:" + LocalDateTime.now());
-        producer.send();
+        //producer.send();
     }
 }
