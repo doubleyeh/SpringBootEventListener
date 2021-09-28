@@ -4,6 +4,7 @@ import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.DirectExchange;
 import org.springframework.amqp.core.Queue;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -18,6 +19,16 @@ public class RabbitMQConfig{
         return new Queue("queueName");
     }
 
+    @Bean
+    public Queue orderQueue() {
+        return new Queue("orderQueue");
+    }
+
+    @Bean
+    public DirectExchange orderExchange() {
+        return new DirectExchange("orderExchange");
+    }
+
     // 创建一个交换机
     @Bean
     public DirectExchange testExchange() {
@@ -26,7 +37,12 @@ public class RabbitMQConfig{
 
     // 把队列和交换机绑定在一起
     @Bean
-    public Binding testBinding(Queue queue, DirectExchange exchange) {
-        return BindingBuilder.bind(queue).to(exchange).with("routingKey");
+    public Binding testBinding() {
+        return BindingBuilder.bind(testQueue()).to(testExchange()).with("routingKey");
+    }
+
+    @Bean
+    public Binding orderBinding() {
+        return BindingBuilder.bind(orderQueue()).to(orderExchange()).with("routingKey");
     }
 }

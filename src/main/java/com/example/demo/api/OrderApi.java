@@ -37,6 +37,10 @@ public class OrderApi {
         }
         long buyBeforeL = Long.parseLong(buyBefore);
         if (buyBeforeL > 0) {
+            if(stringRedisTemplate.opsForSet().isMember("buy_users", userName)){
+                return ResponseEntity.badRequest().body("您已购买");
+            }
+
             Order order = new Order();
             order.setName("IPHONE13");
             order.setNum(1);
@@ -46,8 +50,9 @@ public class OrderApi {
 
             // 对库存进行-1操作
             Long buyAfter = stringRedisTemplate.opsForValue().decrement(Stock.REDIS_STOCK_KEY);
+            stringRedisTemplate.opsForSet().add("buy_users", userName);
             //rabbitmq去减数据库库存
-            rabbitTemplate.convertAndSend("exchangeName", "routingKey", userName);
+            rabbitTemplate.convertAndSend("orderExchange", "routingKey", userName);
             log.info("剩余IPHONE13==={}", buyAfter);
             return ResponseEntity.ok("购买成功～");
         } else {

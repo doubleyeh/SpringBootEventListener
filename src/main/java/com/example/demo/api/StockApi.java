@@ -5,10 +5,7 @@ import com.example.demo.repository.StockRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -36,5 +33,10 @@ public class StockApi {
     public List<Stock> getList() {
         List<Stock> list = stockRepository.findAll();
         return list;
+    }
+
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<Stock> getById(@PathVariable Long id){
+        return ResponseEntity.ok(stockRepository.getById(id));
     }
 }
