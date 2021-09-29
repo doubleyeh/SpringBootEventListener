@@ -1,0 +1,110 @@
+{
+	"info": {
+		"_postman_id": "462b06ec-3dff-45f1-beee-fd20dc4ba656",
+		"name": "test",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "stock",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:7900/stock/list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7900",
+					"path": [
+						"stock",
+						"list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "stockDetail",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:7900/stock/1001",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7900",
+					"path": [
+						"stock",
+						"1001"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "order",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:7900/order/list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7900",
+					"path": [
+						"order",
+						"list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "initStockToRedis",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:7900/stock/init",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7900",
+					"path": [
+						"stock",
+						"init"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "orderBuy",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:7900/order/buy/test1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "7900",
+					"path": [
+						"order",
+						"buy",
+						"test1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
