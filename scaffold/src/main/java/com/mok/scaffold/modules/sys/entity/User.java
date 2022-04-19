@@ -1,10 +1,8 @@
 package com.mok.scaffold.modules.sys.entity;
 
 import com.mok.scaffold.common.BaseEntity;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import org.hibernate.annotations.Where;
 import org.hibernate.validator.constraints.Length;
 
 import javax.persistence.*;
@@ -12,9 +10,12 @@ import javax.validation.constraints.NotEmpty;
 import java.util.List;
 
 @Data
+@EqualsAndHashCode(callSuper = true)
+@ToString(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = User.TABLE_NAME)
+@Where(clause = " deleted = 0 ")
 @Entity
 public class User extends BaseEntity {
     protected static final String TABLE_NAME = "sys_user";

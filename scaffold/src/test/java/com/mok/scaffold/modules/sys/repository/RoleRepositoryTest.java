@@ -1,9 +1,12 @@
 package com.mok.scaffold.modules.sys.repository;
 
 import com.mok.scaffold.modules.sys.entity.Role;
+import org.hibernate.LazyInitializationException;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+
+import javax.persistence.EntityNotFoundException;
 
 @SpringBootTest
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -27,19 +30,20 @@ public class RoleRepositoryTest {
 
     @Test
     @Order(2)
-    void testDeleteLogic(){
+    void testDeleteLogic() {
         Role role = repository.findAll().get(0);
 
         repository.deleteLogic(role.getId());
 
-        Role role1 = repository.getById(role.getId());
-        Assertions.assertEquals(1, role1.getDeleted());
-        System.out.println(role1.toString());
+        Assertions.assertThrows(LazyInitializationException.class, () -> {
+            Role r = repository.getById(role.getId());
+            System.out.println(r);
+        });
     }
 
     @Test
     @Order(100)
-    void testDelete(){
+    void testDelete() {
         repository.deleteAll();
     }
 }

@@ -1,6 +1,8 @@
 package com.mok.scaffold.common;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.GeneratedValue;
@@ -8,6 +10,8 @@ import javax.persistence.Id;
 import javax.persistence.MappedSuperclass;
 import java.io.Serializable;
 
+@ToString()
+@EqualsAndHashCode()
 @MappedSuperclass
 public class AbstractBaseEntity implements Serializable {
 
