@@ -7,4 +7,6 @@ public interface Constant {
   String FMT_YMD = "yyyy-MM-dd";
 
   String FMT_HMS = "HH:mm:ss";
+
+  String API_PREFIX = "sys/";
 }

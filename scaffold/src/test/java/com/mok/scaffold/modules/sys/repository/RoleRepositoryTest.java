@@ -41,6 +41,19 @@ public class RoleRepositoryTest {
   }
 
   @Test
+  @Order(1)
+  void testAddFail() {
+    Role role = new Role();
+    role.setRoleName("Test");
+    role.setDisabled(false);
+    role.setDeleted(0);
+
+    repository.save(role);
+
+    Assertions.assertNotNull(role.getId());
+  }
+
+  @Test
   @Order(100)
   void testDelete() {
     int res = repository.realDeleteAll();
