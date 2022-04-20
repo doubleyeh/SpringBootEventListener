@@ -7,6 +7,4 @@ import com.mok.scaffold.modules.sys.entity.User;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface UserRepository extends BaseRepository<User, Long>, DeletableRepository<Role> {
-
-}
+public interface UserRepository extends BaseRepository<User, Long>, DeletableRepository<Role> {}

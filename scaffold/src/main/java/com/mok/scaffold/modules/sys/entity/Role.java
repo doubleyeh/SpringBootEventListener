@@ -19,15 +19,13 @@ import javax.validation.constraints.NotEmpty;
 @Where(clause = " deleted = 0 ")
 @Entity
 public class Role extends BaseEntity {
-    protected static final String TABLE_NAME = "sys_role";
+  protected static final String TABLE_NAME = "sys_role";
 
-    @Column(length = 50)
-    @Length(max = 50, message = "角色名称最长50字符")
-    @NotEmpty(message = "角色名称不允许为空")
-    private String roleName;
+  @Column(length = 50)
+  @Length(max = 50, message = "角色名称最长50字符")
+  @NotEmpty(message = "角色名称不允许为空")
+  private String roleName;
 
-    /**
-     * 禁用 启用
-     */
-    private Boolean disabled;
+  /** 禁用 启用 */
+  private Boolean disabled;
 }

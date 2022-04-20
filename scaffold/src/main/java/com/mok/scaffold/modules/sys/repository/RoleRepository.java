@@ -6,5 +6,4 @@ import com.mok.scaffold.modules.sys.entity.Role;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface RoleRepository extends BaseRepository<Role, Long>, DeletableRepository<Role> {
-}
+public interface RoleRepository extends BaseRepository<Role, Long>, DeletableRepository<Role> {}

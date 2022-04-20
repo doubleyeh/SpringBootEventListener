@@ -11,14 +11,14 @@ import java.util.Optional;
 @Configuration
 @Slf4j
 public class UserAuditor implements AuditorAware<String> {
-    @Override
-    public Optional<String> getCurrentAuditor() {
-        UserDetails user;
-        try {
-            user = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-            return Optional.ofNullable(user.getUsername());
-        } catch (Exception e) {
-            return Optional.empty();
-        }
+  @Override
+  public Optional<String> getCurrentAuditor() {
+    UserDetails user;
+    try {
+      user = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+      return Optional.ofNullable(user.getUsername());
+    } catch (Exception e) {
+      return Optional.empty();
     }
+  }
 }

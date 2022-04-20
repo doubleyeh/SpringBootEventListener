@@ -15,17 +15,17 @@ import java.io.Serializable;
 @MappedSuperclass
 public class AbstractBaseEntity implements Serializable {
 
-    @Id
-    @GenericGenerator(name = "snowFlakeIdGenerator", strategy = "com.mok.scaffold.config.SnowFlake")
-    @GeneratedValue(generator = "snowFlakeIdGenerator")
-    @JsonFormat(shape = JsonFormat.Shape.STRING)
-    private Long id;
+  @Id
+  @GenericGenerator(name = "snowFlakeIdGenerator", strategy = "com.mok.scaffold.config.SnowFlake")
+  @GeneratedValue(generator = "snowFlakeIdGenerator")
+  @JsonFormat(shape = JsonFormat.Shape.STRING)
+  private Long id;
 
-    public Long getId() {
-        return id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+  public void setId(Long id) {
+    this.id = id;
+  }
 }
