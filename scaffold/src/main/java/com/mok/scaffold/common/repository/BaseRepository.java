@@ -1,5 +1,8 @@
 package com.mok.scaffold.common.repository;
 
+import com.querydsl.core.types.OrderSpecifier;
+import com.querydsl.core.types.Predicate;
+import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
@@ -62,4 +65,17 @@ public interface BaseRepository<T, ID extends Serializable>
   @Modifying
   @Transactional
   int realDeleteAll();
+
+  /**
+   * 公共分页查询
+   *
+   * @param predicate
+   * @param pageable
+   * @param orders
+   * @return
+   */
+  Page<T> selectPage(
+      Predicate predicate,
+      org.springframework.data.domain.Pageable pageable,
+      OrderSpecifier... orders);
 }
