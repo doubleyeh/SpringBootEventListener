@@ -2,6 +2,7 @@ package com.mok.scaffold.modules.sys.entity;
 
 import com.mok.scaffold.common.entity.BaseEntity;
 import lombok.*;
+import lombok.experimental.Accessors;
 import org.hibernate.annotations.Where;
 import org.hibernate.validator.constraints.Length;
 
@@ -13,6 +14,7 @@ import javax.validation.constraints.NotBlank;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Data
+@Accessors(chain = true)
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = Role.TABLE_NAME)

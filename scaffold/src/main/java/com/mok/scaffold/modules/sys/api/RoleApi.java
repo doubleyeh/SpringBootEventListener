@@ -1,15 +1,19 @@
 package com.mok.scaffold.modules.sys.api;
 
 import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.common.entity.ResultInfo;
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.service.RoleService;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
-import org.springframework.http.ResponseEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.querydsl.binding.QuerydslPredicate;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
@@ -19,7 +23,24 @@ public class RoleApi {
   private final RoleService roleService;
 
   @PostMapping()
-  public ResponseEntity<Role> add(@RequestBody @Validated Role role) {
-    return ResponseEntity.ok(roleService.add(role));
+  public ResultInfo add(@RequestBody @Validated Role role) {
+    return ResultInfo.ok(roleService.add(role));
+  }
+
+  @GetMapping
+  public ResultInfo search(
+      @QuerydslPredicate(root = Role.class) Predicate predicate, final Pageable pageable) {
+    if (predicate == null) predicate = new BooleanBuilder();
+    Page<Role> page = roleService.searchPage(predicate, pageable);
+    return ResultInfo.ok(page);
+  }
+
+  @GetMapping("/{id}")
+  public ResultInfo detail(@PathVariable Long id) {
+    Optional<Role> role = roleService.get(id);
+    if (role.isPresent()) {
+      return ResultInfo.ok(role.get());
+    }
+    return ResultInfo.fail("未找到记录");
   }
 }

@@ -2,6 +2,7 @@ package com.mok.scaffold.common.entity;
 
 import lombok.Data;
 import lombok.experimental.Accessors;
+import org.springframework.http.HttpStatus;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -16,4 +17,8 @@ public class ErrorInfo implements Serializable {
   private String msg;
 
   private LocalDateTime time = LocalDateTime.now();
+
+  public ErrorInfo() {
+    this.code = HttpStatus.BAD_REQUEST.value();
+  }
 }

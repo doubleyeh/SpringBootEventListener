@@ -2,6 +2,7 @@ package com.mok.scaffold.common.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.mok.scaffold.common.Constant;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -25,6 +26,7 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper = true)
 @EntityListeners(AuditingEntityListener.class)
 @MappedSuperclass
+@JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"})
 public abstract class BaseEntity extends AbstractBaseEntity {
 
   @CreatedBy

@@ -2,11 +2,18 @@ package com.mok.scaffold.modules.sys.service;
 
 import com.mok.scaffold.common.entity.BaseEntity;
 import com.mok.scaffold.common.repository.BaseRepository;
+import com.querydsl.core.types.OrderSpecifier;
+import com.querydsl.core.types.Predicate;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Optional;
 
+@Slf4j
 public abstract class CurdServiceImpl<T, ID extends Serializable, R extends BaseRepository<T, ID>>
     implements CurdService<T, ID> {
 
@@ -103,11 +110,18 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
    * 根据主键查询
    *
    * @param id 主键
-   * @return 查询结果, 无结果时返回{@code null}
+   * @return 查询结果
    */
   @Override
-  public T get(ID id) {
-    return repository.getById(id);
+  public Optional<T> get(ID id) {
+    T t;
+    try {
+      t = repository.getById(id);
+      System.out.println(t);
+    } catch (RuntimeException e) {
+      log.error("查询异常:", e);
+    }
+    return Optional.empty();
   }
 
   /**
@@ -129,5 +143,10 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
   @Override
   public List<T> queryAll() {
     return repository.findAll();
+  }
+
+  @Override
+  public Page<T> searchPage(Predicate predicate, Pageable pageable, OrderSpecifier... orders) {
+    return repository.selectPage(predicate, pageable, orders);
   }
 }

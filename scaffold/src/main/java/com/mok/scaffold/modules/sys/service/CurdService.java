@@ -1,6 +1,11 @@
 package com.mok.scaffold.modules.sys.service;
 
+import com.querydsl.core.types.OrderSpecifier;
+import com.querydsl.core.types.Predicate;
+import org.springframework.data.domain.Page;
+
 import java.util.List;
+import java.util.Optional;
 
 public interface CurdService<T, ID> {
 
@@ -71,7 +76,7 @@ public interface CurdService<T, ID> {
    * @param id 主键
    * @return 查询结果,无结果时返回{@code null}
    */
-  T get(ID id);
+  Optional<T> get(ID id);
 
   /**
    * 根据多个主键查询
@@ -87,4 +92,9 @@ public interface CurdService<T, ID> {
    * @return 所有结果,如果无结果则返回空集合
    */
   List<T> queryAll();
+
+  Page<T> searchPage(
+      Predicate predicate,
+      org.springframework.data.domain.Pageable pageable,
+      OrderSpecifier... orders);
 }

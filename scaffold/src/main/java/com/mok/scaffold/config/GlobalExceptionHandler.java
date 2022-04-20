@@ -1,17 +1,20 @@
 package com.mok.scaffold.config;
 
 import com.mok.scaffold.common.entity.ErrorInfo;
-import org.springframework.http.HttpStatus;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -30,9 +33,35 @@ public class GlobalExceptionHandler {
     for (FieldError fe : fieldErrors) {
       strings.add(fe.getDefaultMessage());
     }
+    String msg = String.join(",", strings);
 
-    return new ErrorInfo()
-        .setCode(HttpStatus.BAD_REQUEST.value())
-        .setMsg(String.join(",", strings));
+    log.error("Validated验证失败异常:{}", msg);
+    return new ErrorInfo().setMsg(msg);
+  }
+
+  /**
+   * 参数错误
+   *
+   * @param e 异常
+   * @return 错误信息
+   */
+  @ExceptionHandler(value = MethodArgumentTypeMismatchException.class)
+  @ResponseBody
+  public ErrorInfo missArgHandler(MethodArgumentTypeMismatchException e) {
+    log.error("参数错误:{}", e.getLocalizedMessage());
+    return new ErrorInfo().setMsg("参数错误");
+  }
+
+  /**
+   * 未找到记录
+   *
+   * @param e 异常
+   * @return 错误信息
+   */
+  @ExceptionHandler(value = EntityNotFoundException.class)
+  @ResponseBody
+  public ErrorInfo notFoundHandler(EntityNotFoundException e) {
+    log.error(e.getLocalizedMessage());
+    return new ErrorInfo().setMsg("未找到记录");
   }
 }

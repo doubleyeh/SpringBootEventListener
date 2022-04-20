@@ -6,6 +6,8 @@ import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.Optional;
+
 @SpringBootTest
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class RoleServiceTest {
@@ -35,8 +37,8 @@ class RoleServiceTest {
     Assertions.assertThrows(
         LazyInitializationException.class,
         () -> {
-          Role r = roleService.get(role.getId());
-          System.out.println(r);
+          Optional<Role> r = roleService.get(role.getId());
+          System.out.println(r.get());
         });
   }
 
