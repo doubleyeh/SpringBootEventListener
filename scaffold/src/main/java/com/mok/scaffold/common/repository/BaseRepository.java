@@ -16,6 +16,25 @@ public interface BaseRepository<T, ID extends Serializable>
   boolean support(String modelType);
 
   /**
+   * 软删除
+   *
+   * @param id ID
+   * @param deleted 删除状态
+   */
+  @Modifying
+  @Transactional
+  void updateDeletedById(ID id, Integer deleted);
+
+  /**
+   * 根据ID软删除
+   *
+   * @param id 记录ID
+   */
+  default void deleteLogic(ID id) {
+    updateDeletedById(id, 1);
+  }
+
+  /**
    * 真删除
    *
    * @param id ID
@@ -24,6 +43,16 @@ public interface BaseRepository<T, ID extends Serializable>
   @Modifying
   @Transactional
   int realDelete(ID id);
+
+  /**
+   * 真删除
+   *
+   * @param ids ID
+   * @return
+   */
+  @Modifying
+  @Transactional
+  int realDelete(Iterable<ID> ids);
 
   /**
    * 真删除-删除全部
