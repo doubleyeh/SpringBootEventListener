@@ -1,5 +1,6 @@
-package com.mok.scaffold.common;
+package com.mok.scaffold.common.repository;
 
+import com.mok.scaffold.common.entity.BaseEntity;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.NoRepositoryBean;

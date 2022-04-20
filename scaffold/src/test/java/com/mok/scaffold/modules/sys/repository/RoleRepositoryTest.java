@@ -43,6 +43,7 @@ public class RoleRepositoryTest {
   @Test
   @Order(100)
   void testDelete() {
-    repository.deleteAll();
+    int res = repository.realDeleteAll();
+    Assertions.assertTrue(res > 0);
   }
 }

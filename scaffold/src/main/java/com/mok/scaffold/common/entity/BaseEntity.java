@@ -1,7 +1,8 @@
-package com.mok.scaffold.common;
+package com.mok.scaffold.common.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.mok.scaffold.common.Constant;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,25 +27,25 @@ import java.time.LocalDateTime;
 @MappedSuperclass
 public abstract class BaseEntity extends AbstractBaseEntity {
 
-    @CreatedBy
-    @Column(length = 64)
-    private String createdBy;
+  @CreatedBy
+  @Column(length = 64)
+  private String createdBy;
 
-    @LastModifiedBy
-    @Column(length = 64)
-    private String updatedBy;
+  @LastModifiedBy
+  @Column(length = 64)
+  private String updatedBy;
 
-    @CreatedDate
-    @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
-    @JsonFormat(pattern = Constant.FMT_YMD_HMS)
-    private LocalDateTime createdTime;
+  @CreatedDate
+  @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
+  @JsonFormat(pattern = Constant.FMT_YMD_HMS)
+  private LocalDateTime createdTime;
 
-    @LastModifiedDate
-    @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
-    @JsonFormat(pattern = Constant.FMT_YMD_HMS)
-    private LocalDateTime updatedTime;
+  @LastModifiedDate
+  @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
+  @JsonFormat(pattern = Constant.FMT_YMD_HMS)
+  private LocalDateTime updatedTime;
 
-    @JsonIgnore
-    @Column(length = 1)
-    private Integer deleted;
+  @JsonIgnore
+  @Column(length = 1)
+  private Integer deleted;
 }

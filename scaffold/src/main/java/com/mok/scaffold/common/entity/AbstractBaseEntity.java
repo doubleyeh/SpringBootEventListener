@@ -1,4 +1,4 @@
-package com.mok.scaffold.common;
+package com.mok.scaffold.common.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.EqualsAndHashCode;
