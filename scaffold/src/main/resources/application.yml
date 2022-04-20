@@ -3,10 +3,11 @@ server:
   port: 8080
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/scaffold
+    url: jdbc:p6spy:postgresql://localhost:5432/scaffold
     username: postgres
     password: 123
-    driver-class-name: org.postgresql.Driver
+    driver-class-name: com.p6spy.engine.spy.P6SpyDriver
+    type: com.zaxxer.hikari.HikariDataSource
     hikari:
       maximum-pool-size: 12
       connection-timeout: 60000
@@ -30,3 +31,9 @@ snowflake:
   datacenter-id: 1
   # 机器ID
   worker-id: 0
+decorator:
+  datasource:
+    p6spy:
+      logging: slf4j
+      log-file: spy.log
+      log-format: executionTime:%(executionTime) | sql:%(sqlSingleLine)
