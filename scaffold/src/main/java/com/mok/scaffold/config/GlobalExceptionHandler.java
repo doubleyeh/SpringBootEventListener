@@ -1,7 +1,7 @@
 package com.mok.scaffold.config;
 
+import com.mok.scaffold.common.entity.ErrorInfo;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -23,7 +23,7 @@ public class GlobalExceptionHandler {
    */
   @ExceptionHandler(value = MethodArgumentNotValidException.class)
   @ResponseBody
-  public ResponseEntity<String> jsonErrorHandler(MethodArgumentNotValidException e) {
+  public ErrorInfo jsonErrorHandler(MethodArgumentNotValidException e) {
     BindingResult br = e.getBindingResult();
     List<FieldError> fieldErrors = br.getFieldErrors();
     List<String> strings = new ArrayList<>(fieldErrors.size());
@@ -31,6 +31,8 @@ public class GlobalExceptionHandler {
       strings.add(fe.getDefaultMessage());
     }
 
-    return new ResponseEntity<>(String.join(",", strings), HttpStatus.BAD_REQUEST);
+    return new ErrorInfo()
+        .setCode(HttpStatus.BAD_REQUEST.value())
+        .setMsg(String.join(",", strings));
   }
 }

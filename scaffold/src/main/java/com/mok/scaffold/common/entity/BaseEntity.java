@@ -29,11 +29,11 @@ public abstract class BaseEntity extends AbstractBaseEntity {
 
   @CreatedBy
   @Column(length = 64)
-  private String createdBy;
+  private String createdBy = "";
 
   @LastModifiedBy
   @Column(length = 64)
-  private String updatedBy;
+  private String updatedBy = "";
 
   @CreatedDate
   @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
@@ -46,6 +46,6 @@ public abstract class BaseEntity extends AbstractBaseEntity {
   private LocalDateTime updatedTime;
 
   @JsonIgnore
-  @Column(length = 1)
-  private Integer deleted;
+  @Column(length = 1, nullable = false)
+  private Integer deleted = 0;
 }
