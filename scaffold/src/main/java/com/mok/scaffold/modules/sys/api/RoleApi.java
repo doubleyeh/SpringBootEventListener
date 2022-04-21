@@ -22,7 +22,7 @@ public class RoleApi {
 
   private final RoleService roleService;
 
-  @PostMapping()
+  @PostMapping
   public ResultInfo add(@RequestBody @Validated Role role) {
     return ResultInfo.ok(roleService.add(role));
   }
@@ -38,9 +38,6 @@ public class RoleApi {
   @GetMapping("/{id}")
   public ResultInfo detail(@PathVariable Long id) {
     Optional<Role> role = roleService.get(id);
-    if (role.isPresent()) {
-      return ResultInfo.ok(role.get());
-    }
-    return ResultInfo.fail("未找到记录");
+    return role.map(ResultInfo::ok).orElseGet(() -> ResultInfo.fail("未找到记录"));
   }
 }

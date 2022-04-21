@@ -85,7 +85,7 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
    * 真删除
    *
    * @param ids ID
-   * @return
+   * @return 删除记录数
    */
   @Override
   @Modifying
@@ -99,7 +99,7 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   /**
    * 真删除-删除全部
    *
-   * @return
+   * @return 删除记录数
    */
   @Override
   @Modifying
@@ -110,7 +110,7 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   }
 
   @Override
-  public Page<T> selectPage(Predicate predicate, Pageable pageable, OrderSpecifier... orders) {
+  public Page<T> selectPage(Predicate predicate, Pageable pageable, OrderSpecifier<?>... orders) {
     final JPAQuery<T> countQuery = jpaQueryFactory.selectFrom(path);
     if (Objects.nonNull(predicate)) {
       countQuery.where(predicate);

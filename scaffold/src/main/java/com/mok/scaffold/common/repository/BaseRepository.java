@@ -3,6 +3,7 @@ package com.mok.scaffold.common.repository;
 import com.querydsl.core.types.OrderSpecifier;
 import com.querydsl.core.types.Predicate;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
@@ -41,7 +42,7 @@ public interface BaseRepository<T, ID extends Serializable>
    * 真删除
    *
    * @param id ID
-   * @return
+   * @return 删除记录数
    */
   @Modifying
   @Transactional
@@ -51,7 +52,7 @@ public interface BaseRepository<T, ID extends Serializable>
    * 真删除
    *
    * @param ids ID
-   * @return
+   * @return 删除记录数
    */
   @Modifying
   @Transactional
@@ -60,7 +61,7 @@ public interface BaseRepository<T, ID extends Serializable>
   /**
    * 真删除-删除全部
    *
-   * @return
+   * @return 删除记录数
    */
   @Modifying
   @Transactional
@@ -69,13 +70,10 @@ public interface BaseRepository<T, ID extends Serializable>
   /**
    * 公共分页查询
    *
-   * @param predicate
-   * @param pageable
-   * @param orders
-   * @return
+   * @param predicate 查询条件
+   * @param pageable 分页
+   * @param orders 排序
+   * @return 删除记录数
    */
-  Page<T> selectPage(
-      Predicate predicate,
-      org.springframework.data.domain.Pageable pageable,
-      OrderSpecifier... orders);
+  Page<T> selectPage(Predicate predicate, Pageable pageable, OrderSpecifier<?>... orders);
 }

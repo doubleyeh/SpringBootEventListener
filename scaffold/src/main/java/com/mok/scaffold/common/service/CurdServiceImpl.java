@@ -1,4 +1,4 @@
-package com.mok.scaffold.modules.sys.service;
+package com.mok.scaffold.common.service;
 
 import com.mok.scaffold.common.entity.BaseEntity;
 import com.mok.scaffold.common.repository.BaseRepository;
@@ -9,10 +9,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import javax.persistence.EntityNotFoundException;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
 
+@SuppressWarnings("unchecked")
 @Slf4j
 public abstract class CurdServiceImpl<T, ID extends Serializable, R extends BaseRepository<T, ID>>
     implements CurdService<T, ID> {
@@ -22,8 +24,8 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
   /**
    * 新增
    *
-   * @param entity
-   * @return
+   * @param entity 对象
+   * @return 保存成功后的对象
    */
   @Override
   public T add(T entity) {
@@ -33,7 +35,7 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
   /**
    * 软删除
    *
-   * @param entity
+   * @param entity 记录
    */
   @Override
   public void delete(T entity) {
@@ -43,7 +45,7 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
   /**
    * 批量软删除
    *
-   * @param ids
+   * @param ids ID集合
    */
   @Override
   public void deleteByIds(Iterable<ID> ids) {
@@ -55,8 +57,8 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
   /**
    * 真删除
    *
-   * @param entity
-   * @return
+   * @param entity 记录
+   * @return 删除数
    */
   @Override
   public int realDelete(T entity) {
@@ -66,8 +68,8 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
   /**
    * 批量-真删除
    *
-   * @param ids
-   * @return
+   * @param ids ID集合
+   * @return 删除数
    */
   @Override
   public int realDelete(Iterable<ID> ids) {
@@ -77,7 +79,7 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
   /**
    * 真删除-删除全部
    *
-   * @return
+   * @return 删除数
    */
   @Override
   public int realDeleteAll() {
@@ -117,10 +119,13 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
     T t;
     try {
       t = repository.getById(id);
-      System.out.println(t);
-    } catch (RuntimeException e) {
+      // 在此处调用，捕获异常处理
+      t.toString();
+      return Optional.of(t);
+    } catch (EntityNotFoundException e) {
       log.error("查询异常:", e);
     }
+
     return Optional.empty();
   }
 
@@ -146,7 +151,7 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
   }
 
   @Override
-  public Page<T> searchPage(Predicate predicate, Pageable pageable, OrderSpecifier... orders) {
+  public Page<T> searchPage(Predicate predicate, Pageable pageable, OrderSpecifier<?>... orders) {
     return repository.selectPage(predicate, pageable, orders);
   }
 }

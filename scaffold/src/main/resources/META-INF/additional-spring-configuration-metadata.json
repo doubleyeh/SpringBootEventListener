@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "snowflake.datacenter-id",
+      "type": "java.lang.String",
+      "description": "雪花算法-数据中心ID."
+    },
+    {
+      "name": "snowflake.worker-id",
+      "type": "java.lang.String",
+      "description": "雪花算法-机器ID."
+    }
+  ]
+}

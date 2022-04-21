@@ -1,8 +1,9 @@
-package com.mok.scaffold.modules.sys.service;
+package com.mok.scaffold.common.service;
 
 import com.querydsl.core.types.OrderSpecifier;
 import com.querydsl.core.types.Predicate;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,45 +13,45 @@ public interface CurdService<T, ID> {
   /**
    * 新增
    *
-   * @param entity
-   * @return
+   * @param entity 对象
+   * @return 保存成功后的对象
    */
   T add(T entity);
 
   /**
    * 软删除
    *
-   * @param entity
+   * @param entity 记录
    */
   void delete(T entity);
 
   /**
    * 批量软删除
    *
-   * @param ids
+   * @param ids ID集合
    */
   void deleteByIds(Iterable<ID> ids);
 
   /**
    * 真删除
    *
-   * @param entity
-   * @return
+   * @param entity 对象
+   * @return 删除数
    */
   int realDelete(T entity);
 
   /**
    * 批量-真删除
    *
-   * @param ids
-   * @return
+   * @param ids ID集合
+   * @return 删除数
    */
   int realDelete(Iterable<ID> ids);
 
   /**
    * 真删除-删除全部
    *
-   * @return
+   * @return 删除数
    */
   int realDeleteAll();
 
@@ -93,8 +94,5 @@ public interface CurdService<T, ID> {
    */
   List<T> queryAll();
 
-  Page<T> searchPage(
-      Predicate predicate,
-      org.springframework.data.domain.Pageable pageable,
-      OrderSpecifier... orders);
+  Page<T> searchPage(Predicate predicate, Pageable pageable, OrderSpecifier<?>... orders);
 }

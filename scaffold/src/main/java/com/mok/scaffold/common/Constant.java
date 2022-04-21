@@ -2,11 +2,15 @@ package com.mok.scaffold.common;
 
 public interface Constant {
 
+  /** 日期时间格式化 */
   String FMT_YMD_HMS = "yyyy-MM-dd HH:mm:ss";
 
+  /** 日期格式化 */
   String FMT_YMD = "yyyy-MM-dd";
 
+  /** 时间格式化 */
   String FMT_HMS = "HH:mm:ss";
 
+  /** API接口前缀 */
   String API_PREFIX = "sys/";
 }

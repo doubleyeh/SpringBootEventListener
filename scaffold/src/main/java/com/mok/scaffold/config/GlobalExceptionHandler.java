@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -53,15 +52,15 @@ public class GlobalExceptionHandler {
   }
 
   /**
-   * 未找到记录
+   * 未找到记录 回返回两个结果？
    *
    * @param e 异常
    * @return 错误信息
    */
-  @ExceptionHandler(value = EntityNotFoundException.class)
-  @ResponseBody
-  public ErrorInfo notFoundHandler(EntityNotFoundException e) {
-    log.error(e.getLocalizedMessage());
-    return new ErrorInfo().setMsg("未找到记录");
-  }
+  // @ExceptionHandler(value = EntityNotFoundException.class)
+  // @ResponseBody
+  // public ErrorInfo notFoundHandler(EntityNotFoundException e) {
+  //  log.error(e.getLocalizedMessage());
+  //  return new ErrorInfo().setMsg("未找到记录");
+  // }
 }

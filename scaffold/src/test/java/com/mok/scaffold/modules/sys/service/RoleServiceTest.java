@@ -1,12 +1,9 @@
 package com.mok.scaffold.modules.sys.service;
 
 import com.mok.scaffold.modules.sys.entity.Role;
-import org.hibernate.LazyInitializationException;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
-import java.util.Optional;
 
 @SpringBootTest
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -34,12 +31,7 @@ class RoleServiceTest {
 
     roleService.delete(role);
 
-    Assertions.assertThrows(
-        LazyInitializationException.class,
-        () -> {
-          Optional<Role> r = roleService.get(role.getId());
-          System.out.println(r.get());
-        });
+    Assertions.assertFalse(roleService.get(role.getId()).isPresent());
   }
 
   @Test
