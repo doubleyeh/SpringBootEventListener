@@ -1,6 +1,11 @@
 spring:
   profiles:
     active: "@profiles.active@"
+  application:
+    name: scaffold
 server:
   servlet:
     context-path: /scaffold/v1
+
+logging:
+  config: classpath:logback-spring.xml

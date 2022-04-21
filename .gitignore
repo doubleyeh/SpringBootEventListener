@@ -33,3 +33,4 @@ build/
 .vscode/
 src/main/java/com/example/demo/api/Test.java
 .jpb/persistence-units.xml
+scaffold/logs/

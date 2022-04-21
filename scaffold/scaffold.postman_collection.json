@@ -12,13 +12,13 @@
 					"name": "role",
 					"item": [
 						{
-							"name": "add",
+							"name": "新增",
 							"request": {
 								"method": "POST",
 								"header": [],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n    \"roleName\": \"\",\r\n    \"disabled\": true\r\n}",
+									"raw": "{\r\n    \"roleName\": \"Admin\",\r\n    \"disabled\": true\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -26,15 +26,76 @@
 									}
 								},
 								"url": {
-									"raw": "http://localhost:8080/sys/role",
+									"raw": "http://localhost:8080/scaffold/v1/sys/role",
 									"protocol": "http",
 									"host": [
 										"localhost"
 									],
 									"port": "8080",
 									"path": [
+										"scaffold",
+										"v1",
 										"sys",
 										"role"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "列表",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/scaffold/v1/sys/role?page=0&size=10&roleName=a",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"scaffold",
+										"v1",
+										"sys",
+										"role"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "size",
+											"value": "10"
+										},
+										{
+											"key": "roleName",
+											"value": "a"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "详情",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/scaffold/v1/sys/role/3887529808259973122",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"scaffold",
+										"v1",
+										"sys",
+										"role",
+										"3887529808259973122"
 									]
 								}
 							},
