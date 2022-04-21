@@ -1,6 +1,6 @@
 {
 	"info": {
-		"_postman_id": "3a99d99b-979b-4cde-8591-6199bff7a435",
+		"_postman_id": "12957b4a-db11-47fe-862a-abfb8ad2a7fd",
 		"name": "scaffold",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
@@ -19,6 +19,37 @@
 								"body": {
 									"mode": "raw",
 									"raw": "{\r\n    \"roleName\": \"Admin\",\r\n    \"disabled\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/scaffold/v1/sys/role",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"scaffold",
+										"v1",
+										"sys",
+										"role"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "更新",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": \"388895591322746880\",\r\n    \"createdBy\": \"\",\r\n    \"updatedBy\": \"\",\r\n    \"createdTime\": \"2022-04-21 20:53:06\",\r\n    \"roleName\": \"Adminaaa\",\r\n    \"disabled\": true\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -84,7 +115,7 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:8080/scaffold/v1/sys/role/3887529808259973122",
+									"raw": "http://localhost:8080/scaffold/v1/sys/role/388895591322746880",
 									"protocol": "http",
 									"host": [
 										"localhost"
@@ -95,7 +126,30 @@
 										"v1",
 										"sys",
 										"role",
-										"3887529808259973122"
+										"388895591322746880"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "删除",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/scaffold/v1/sys/role/388895591322746880",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"scaffold",
+										"v1",
+										"sys",
+										"role",
+										"388895591322746880"
 									]
 								}
 							},

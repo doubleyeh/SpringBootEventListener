@@ -27,15 +27,15 @@ public interface BaseRepository<T, ID extends Serializable>
    */
   @Modifying
   @Transactional
-  void updateDeletedById(ID id, Integer deleted);
+  boolean updateDeletedById(ID id, Integer deleted);
 
   /**
    * 根据ID软删除
    *
    * @param id 记录ID
    */
-  default void deleteLogic(ID id) {
-    updateDeletedById(id, 1);
+  default boolean deleteLogic(ID id) {
+    return updateDeletedById(id, 1);
   }
 
   /**
@@ -46,7 +46,7 @@ public interface BaseRepository<T, ID extends Serializable>
    */
   @Modifying
   @Transactional
-  int realDelete(ID id);
+  boolean realDelete(ID id);
 
   /**
    * 真删除
@@ -56,7 +56,7 @@ public interface BaseRepository<T, ID extends Serializable>
    */
   @Modifying
   @Transactional
-  int realDelete(Iterable<ID> ids);
+  boolean realDelete(Iterable<ID> ids);
 
   /**
    * 真删除-删除全部
@@ -65,7 +65,7 @@ public interface BaseRepository<T, ID extends Serializable>
    */
   @Modifying
   @Transactional
-  int realDeleteAll();
+  boolean realDeleteAll();
 
   /**
    * 公共分页查询

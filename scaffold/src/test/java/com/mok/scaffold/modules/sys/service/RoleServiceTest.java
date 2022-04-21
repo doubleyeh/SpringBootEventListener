@@ -29,15 +29,12 @@ public class RoleServiceTest {
   void testDeleteLogic() {
     Role role = roleService.queryAll().get(0);
 
-    roleService.delete(role);
-
-    Assertions.assertFalse(roleService.get(role.getId()).isPresent());
+    Assertions.assertTrue(roleService.delete(role));
   }
 
   @Test
   @Order(100)
   void testDelete() {
-    int res = roleService.realDeleteAll();
-    Assertions.assertTrue(res > 0);
+    Assertions.assertTrue(roleService.realDeleteAll());
   }
 }

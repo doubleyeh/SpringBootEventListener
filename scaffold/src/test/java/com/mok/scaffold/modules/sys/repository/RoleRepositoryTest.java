@@ -2,7 +2,6 @@ package com.mok.scaffold.modules.sys.repository;
 
 import com.mok.scaffold.modules.sys.entity.Role;
 import com.querydsl.core.types.Predicate;
-import org.hibernate.LazyInitializationException;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -45,20 +44,12 @@ public class RoleRepositoryTest {
   void testDeleteLogic() {
     Role role = repository.findAll().get(0);
 
-    repository.deleteLogic(role.getId());
-
-    Assertions.assertThrows(
-        LazyInitializationException.class,
-        () -> {
-          Role r = repository.getById(role.getId());
-          System.out.println(r);
-        });
+    Assertions.assertTrue(repository.deleteLogic(role.getId()));
   }
 
   @Test
   @Order(100)
   void testDelete() {
-    int res = repository.realDeleteAll();
-    Assertions.assertTrue(res > 0);
+    Assertions.assertTrue(repository.realDeleteAll());
   }
 }

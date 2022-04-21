@@ -40,4 +40,14 @@ public class RoleApi {
     Optional<Role> role = roleService.get(id);
     return role.map(ResultInfo::ok).orElseGet(() -> ResultInfo.fail("未找到记录"));
   }
+
+  @PutMapping
+  public ResultInfo update(@RequestBody @Validated Role role) {
+    return ResultInfo.ok(roleService.update(role));
+  }
+
+  @DeleteMapping("/{id}")
+  public ResultInfo delete(@PathVariable Long id) {
+    return ResultInfo.ok(roleService.deleteById(id));
+  }
 }

@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.EntityManager;
 import javax.persistence.Query;
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.Objects;
 
 @SuppressWarnings("unchecked")
@@ -66,19 +67,20 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   @Override
   @Modifying
   @Transactional
-  public void updateDeletedById(ID id, Integer deleted) {
+  public boolean updateDeletedById(ID id, Integer deleted) {
     BaseEntity t = (BaseEntity) this.getById(id);
     t.setDeleted(deleted);
     this.saveAndFlush((T) t);
+    return true;
   }
 
   @Override
   @Modifying
   @Transactional
-  public int realDelete(ID id) {
+  public boolean realDelete(ID id) {
     Query query = this.em.createQuery("DELETE from " + domainClass.getName() + " WHERE id = ?1");
     query.setParameter(1, id);
-    return query.executeUpdate();
+    return query.executeUpdate() == 1;
   }
 
   /**
@@ -90,10 +92,10 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   @Override
   @Modifying
   @Transactional
-  public int realDelete(Iterable<ID> ids) {
+  public boolean realDelete(Iterable<ID> ids) {
     Query query = this.em.createQuery("DELETE from " + domainClass.getName() + " WHERE id in ?1");
     query.setParameter(1, ids);
-    return query.executeUpdate();
+    return query.executeUpdate() == ((Collection<ID>) ids).size();
   }
 
   /**
@@ -104,9 +106,9 @@ public class BaseRepositoryImpl<T, ID extends Serializable> extends SimpleJpaRep
   @Override
   @Modifying
   @Transactional
-  public int realDeleteAll() {
+  public boolean realDeleteAll() {
     Query query = this.em.createQuery("DELETE from " + domainClass.getName());
-    return query.executeUpdate();
+    return query.executeUpdate() > 0;
   }
 
   @Override

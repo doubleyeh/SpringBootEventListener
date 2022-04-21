@@ -23,14 +23,22 @@ public interface CurdService<T, ID> {
    *
    * @param entity 记录
    */
-  void delete(T entity);
+  boolean delete(T entity);
+
+  /**
+   * 软删除
+   *
+   * @param id ID
+   * @return 结果
+   */
+  boolean deleteById(ID id);
 
   /**
    * 批量软删除
    *
    * @param ids ID集合
    */
-  void deleteByIds(Iterable<ID> ids);
+  boolean deleteByIds(Iterable<ID> ids);
 
   /**
    * 真删除
@@ -38,7 +46,7 @@ public interface CurdService<T, ID> {
    * @param entity 对象
    * @return 删除数
    */
-  int realDelete(T entity);
+  boolean realDelete(T entity);
 
   /**
    * 批量-真删除
@@ -46,14 +54,14 @@ public interface CurdService<T, ID> {
    * @param ids ID集合
    * @return 删除数
    */
-  int realDelete(Iterable<ID> ids);
+  boolean realDelete(Iterable<ID> ids);
 
   /**
    * 真删除-删除全部
    *
    * @return 删除数
    */
-  int realDeleteAll();
+  boolean realDeleteAll();
 
   /**
    * 修改记录信息

@@ -38,8 +38,13 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
    * @param entity 记录
    */
   @Override
-  public void delete(T entity) {
-    repository.deleteLogic((ID) ((BaseEntity) entity).getId());
+  public boolean delete(T entity) {
+    return repository.deleteLogic((ID) ((BaseEntity) entity).getId());
+  }
+
+  @Override
+  public boolean deleteById(ID id) {
+    return repository.deleteLogic(id);
   }
 
   /**
@@ -48,10 +53,13 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
    * @param ids ID集合
    */
   @Override
-  public void deleteByIds(Iterable<ID> ids) {
+  public boolean deleteByIds(Iterable<ID> ids) {
     for (ID id : ids) {
-      repository.deleteLogic(id);
+      if (!repository.deleteLogic(id)) {
+        throw new RuntimeException("删除失败");
+      }
     }
+    return true;
   }
 
   /**
@@ -61,7 +69,7 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
    * @return 删除数
    */
   @Override
-  public int realDelete(T entity) {
+  public boolean realDelete(T entity) {
     return repository.realDelete((ID) ((BaseEntity) entity).getId());
   }
 
@@ -72,7 +80,7 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
    * @return 删除数
    */
   @Override
-  public int realDelete(Iterable<ID> ids) {
+  public boolean realDelete(Iterable<ID> ids) {
     return repository.realDelete(ids);
   }
 
@@ -82,7 +90,7 @@ public abstract class CurdServiceImpl<T, ID extends Serializable, R extends Base
    * @return 删除数
    */
   @Override
-  public int realDeleteAll() {
+  public boolean realDeleteAll() {
     return repository.realDeleteAll();
   }
 
