@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-class RoleServiceTest {
+public class RoleServiceTest {
 
   @Autowired private RoleService roleService;
 
