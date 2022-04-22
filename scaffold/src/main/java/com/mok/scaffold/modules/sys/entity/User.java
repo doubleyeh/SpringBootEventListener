@@ -33,9 +33,6 @@ public class User extends BaseEntity {
   private String password;
 
   @Column(length = 20)
-  private String salt;
-
-  @Column(length = 20)
   @Length(max = 20, message = "昵称最长20字符")
   @NotEmpty(message = "昵称不允许为空")
   private String nickName;

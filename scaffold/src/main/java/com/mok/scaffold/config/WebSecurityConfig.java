@@ -2,12 +2,15 @@ package com.mok.scaffold.config;
 
 import com.mok.scaffold.common.security.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
  * @link {https://zhuanlan.zhihu.com/p/140942573}
@@ -38,7 +41,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
   /** 配置认证方式等 */
   @Override
   protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-    auth.userDetailsService(userDetailsService);
+    auth.userDetailsService(userDetailsService).passwordEncoder(new BCryptPasswordEncoder());
   }
 
   @Override
@@ -79,7 +82,23 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     // 禁用缓存
     http.headers().cacheControl();
 
+    // 用重写的Filter替换掉原有的UsernamePasswordAuthenticationFilter
+    http.addFilterAt(customAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
+
     // 关闭会话管理
     // http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+  }
+
+  /** 注册自定义的UsernamePasswordAuthenticationFilter */
+  @Bean
+  public CustomAuthenticationFilter customAuthenticationFilter() throws Exception {
+    CustomAuthenticationFilter filter = new CustomAuthenticationFilter();
+    filter.setAuthenticationSuccessHandler(loginSuccessHandler);
+    filter.setAuthenticationFailureHandler(loginFailureHandler);
+    filter.setFilterProcessesUrl("/login");
+
+    // 这句很关键，重用WebSecurityConfigurerAdapter配置的AuthenticationManager，不然要自己组装AuthenticationManager
+    filter.setAuthenticationManager(authenticationManagerBean());
+    return filter;
   }
 }
