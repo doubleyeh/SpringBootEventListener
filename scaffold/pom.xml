@@ -120,6 +120,13 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- jwt -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt</artifactId>
+            <version>0.9.1</version>
+        </dependency>
+
         <!--打印sql-->
         <dependency>
             <groupId>com.github.gavlyukovskiy</groupId>
