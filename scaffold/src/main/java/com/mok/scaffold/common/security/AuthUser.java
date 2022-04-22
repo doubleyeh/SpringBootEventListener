@@ -1,0 +1,62 @@
+package com.mok.scaffold.common.security;
+
+import com.mok.scaffold.modules.sys.entity.User;
+import lombok.Data;
+import lombok.experimental.Accessors;
+import org.springframework.security.core.CredentialsContainer;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.Objects;
+
+@Data
+@Accessors(chain = true)
+public class AuthUser implements UserDetails, CredentialsContainer, Serializable {
+
+  private User userInfo;
+  private LocalDateTime loginTime;
+
+  @Override
+  public Collection<? extends GrantedAuthority> getAuthorities() {
+    return null;
+  }
+
+  @Override
+  public String getPassword() {
+    return userInfo.getPassword();
+  }
+
+  @Override
+  public String getUsername() {
+    return userInfo.getUserName();
+  }
+
+  @Override
+  public boolean isAccountNonExpired() {
+    return Objects.equals(userInfo.getState(), 1);
+  }
+
+  @Override
+  public boolean isAccountNonLocked() {
+    return Objects.equals(userInfo.getState(), 1);
+  }
+
+  @Override
+  public boolean isCredentialsNonExpired() {
+    return Objects.equals(userInfo.getState(), 1);
+  }
+
+  @Override
+  public boolean isEnabled() {
+    return Objects.equals(userInfo.getState(), 1);
+  }
+
+  /** 认证完成后，擦除密码 */
+  @Override
+  public void eraseCredentials() {
+    userInfo.setPassword(null);
+  }
+}

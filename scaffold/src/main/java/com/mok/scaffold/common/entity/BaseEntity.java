@@ -3,6 +3,10 @@ package com.mok.scaffold.common.entity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import com.mok.scaffold.common.Constant;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -38,11 +42,15 @@ public abstract class BaseEntity extends AbstractBaseEntity {
   private String updatedBy = "";
 
   @CreatedDate
+  @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+  @JsonSerialize(using = LocalDateTimeSerializer.class)
   @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
   @JsonFormat(pattern = Constant.FMT_YMD_HMS)
   private LocalDateTime createdTime;
 
   @LastModifiedDate
+  @JsonDeserialize(using = LocalDateTimeDeserializer.class)
+  @JsonSerialize(using = LocalDateTimeSerializer.class)
   @DateTimeFormat(pattern = Constant.FMT_YMD_HMS)
   @JsonFormat(pattern = Constant.FMT_YMD_HMS)
   private LocalDateTime updatedTime;

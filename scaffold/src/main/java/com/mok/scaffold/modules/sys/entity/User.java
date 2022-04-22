@@ -49,6 +49,10 @@ public class User extends BaseEntity {
   @Column(length = 1)
   private Integer gender;
 
+  /** 状态：0 禁用, 1正常 */
+  @Column(length = 1, nullable = false)
+  private Integer state = 1;
+
   @ManyToMany(fetch = FetchType.EAGER)
   @JoinTable(
       name = "sys_user_role",
