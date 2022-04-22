@@ -8,6 +8,7 @@ import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.modules.sys.entity.User;
 import lombok.Data;
+import lombok.ToString;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.CredentialsContainer;
@@ -21,6 +22,7 @@ import java.util.Objects;
 
 @Data
 @Accessors(chain = true)
+@ToString
 public class AuthUser implements UserDetails, CredentialsContainer, Serializable {
 
   private User userInfo;

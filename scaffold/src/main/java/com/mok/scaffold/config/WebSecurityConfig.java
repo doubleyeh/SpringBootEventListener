@@ -1,42 +1,30 @@
 package com.mok.scaffold.config;
 
-import com.mok.scaffold.common.security.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
+import com.mok.scaffold.common.security.JWTAuthenticationFilter;
+import com.mok.scaffold.common.security.JWTAuthorizationFilter;
+import com.mok.scaffold.common.security.ScaffoldUserDetailsService;
+import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
  * @link {https://zhuanlan.zhihu.com/p/140942573}
  * @link {https://juejin.cn/post/7037014454067789860}
  */
+@AllArgsConstructor
 @Configuration
 @EnableWebSecurity
 @EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
   /** 登录处理 */
-  @Autowired private DefaultUserDetailsService userDetailsService;
-  /** 登出成功的处理 */
-  @Autowired private LoginFailureHandler loginFailureHandler;
-  /** 登录成功的处理 */
-  @Autowired private LoginSuccessHandler loginSuccessHandler;
-  /** 登出成功的处理 */
-  @Autowired private LogoutSuccessHandler logoutSuccessHandler;
-  /** 未登录的处理 */
-  @Autowired private AnonymousAuthenticationEntryPoint anonymousAuthenticationEntryPoint;
-  /** 超时处理 */
-  @Autowired private InvalidSessionHandler invalidSessionHandler;
-  /** 顶号处理 */
-  @Autowired private SessionInformationExpiredHandler sessionInformationExpiredHandler;
-  /** 登录用户没有权限访问资源 */
-  @Autowired private LoginUserAccessDeniedHandler accessDeniedHandler;
+  private final ScaffoldUserDetailsService userDetailsService;
 
   /** 配置认证方式等 */
   @Override
@@ -54,51 +42,13 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         // 除上面外的所有请求全部需要鉴权认证
         .anyRequest()
         .authenticated()
-        // 异常处理(权限拒绝、登录失效等)
         .and()
-        .exceptionHandling()
-        .authenticationEntryPoint(anonymousAuthenticationEntryPoint) // 匿名用户访问无权限资源时的异常处理
-        .accessDeniedHandler(accessDeniedHandler) // 登录用户没有权限访问资源
-        // 登入
-        .and()
-        .formLogin()
-        .permitAll() // 允许所有用户
-        .successHandler(loginSuccessHandler) // 登录成功处理逻辑
-        .failureHandler(loginFailureHandler) // 登录失败处理逻辑
-        // 登出
-        .and()
-        .logout()
-        .permitAll() // 允许所有用户
-        .logoutSuccessHandler(logoutSuccessHandler) // 登出成功处理逻辑
-        .deleteCookies(RestHttpSessionIdResolver.AUTH_TOKEN)
-        // 会话管理
-        .and()
-        .sessionManagement()
-        .invalidSessionStrategy(invalidSessionHandler) // 超时处理
-        .maximumSessions(1) // 同一账号同时登录最大用户数
-        .expiredSessionStrategy(sessionInformationExpiredHandler) // 顶号处理
-    ;
+        .addFilter(new JWTAuthenticationFilter(authenticationManager()))
+        .addFilter(new JWTAuthorizationFilter(authenticationManager()));
 
     // 禁用缓存
     http.headers().cacheControl();
-
-    // 用重写的Filter替换掉原有的UsernamePasswordAuthenticationFilter
-    http.addFilterAt(customAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
-
     // 关闭会话管理
-    // http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-  }
-
-  /** 注册自定义的UsernamePasswordAuthenticationFilter */
-  @Bean
-  public CustomAuthenticationFilter customAuthenticationFilter() throws Exception {
-    CustomAuthenticationFilter filter = new CustomAuthenticationFilter();
-    filter.setAuthenticationSuccessHandler(loginSuccessHandler);
-    filter.setAuthenticationFailureHandler(loginFailureHandler);
-    filter.setFilterProcessesUrl("/login");
-
-    // 这句很关键，重用WebSecurityConfigurerAdapter配置的AuthenticationManager，不然要自己组装AuthenticationManager
-    filter.setAuthenticationManager(authenticationManagerBean());
-    return filter;
+    http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
   }
 }

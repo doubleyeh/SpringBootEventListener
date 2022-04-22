@@ -16,7 +16,7 @@ import java.util.Optional;
 @AllArgsConstructor
 @Slf4j
 @Component
-public class DefaultUserDetailsService implements UserDetailsService {
+public class ScaffoldUserDetailsService implements UserDetailsService {
 
   private final UserService userService;
 
@@ -31,7 +31,7 @@ public class DefaultUserDetailsService implements UserDetailsService {
     Optional<User> user = userService.findByUserName(username);
     if (!user.isPresent()) {
       log.info("登录用户：{} 不存在", username);
-      throw new UsernameNotFoundException("登录用户：" + username + " 不存在");
+      throw new UsernameNotFoundException("登录用户" + username + "不存在");
     }
 
     return new AuthUser().setUserInfo(user.get()).setLoginTime(LocalDateTime.now());
