@@ -11,7 +11,6 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.ArrayList;
 
 /** 权限验证 */
 public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
@@ -41,7 +40,8 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
     String token = tokenHeader.replace(JwtTokenUtils.TOKEN_PREFIX, "");
     String username = JwtTokenUtils.getUsername(token);
     if (username != null) {
-      return new UsernamePasswordAuthenticationToken(username, null, new ArrayList<>());
+      return new UsernamePasswordAuthenticationToken(
+          username, null, JwtTokenUtils.getAuthoritys(token));
     }
     return null;
   }

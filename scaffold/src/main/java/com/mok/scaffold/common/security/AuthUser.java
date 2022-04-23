@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import com.mok.scaffold.common.Constant;
+import com.mok.scaffold.modules.sys.entity.Role;
 import com.mok.scaffold.modules.sys.entity.User;
 import lombok.Data;
 import lombok.ToString;
@@ -17,8 +18,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Data
 @Accessors(chain = true)
@@ -35,7 +39,16 @@ public class AuthUser implements UserDetails, CredentialsContainer, Serializable
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
-    return null;
+    final List<Role> roles = userInfo.getRoles();
+    final List<GrantedAuthority> authorities = new ArrayList<>();
+    for (Role role : roles) {
+      List<ScaffoldAuthority> saList =
+          role.getAuthorities().stream()
+              .map(r -> new ScaffoldAuthority(r.getAuthority()))
+              .collect(Collectors.toList());
+      authorities.addAll(saList);
+    }
+    return authorities.stream().distinct().collect(Collectors.toList());
   }
 
   @Override

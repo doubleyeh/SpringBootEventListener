@@ -1,10 +1,13 @@
 package com.mok.scaffold.common;
 
+import com.mok.scaffold.common.security.ScaffoldAuthority;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import org.springframework.security.core.GrantedAuthority;
 
-import java.util.Date;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class JwtTokenUtils {
 
@@ -15,6 +18,8 @@ public class JwtTokenUtils {
       "kjalksjdflkajsldkhglkajslkdjflaksjdflakjsdlfjiueoriuoiuqweasldkjflj";
   private static final String ISS = "satan";
 
+  private static final String AUTHORITY_CLAIMS = "authority";
+
   // 过期时间是3600秒，既是1个小时
   private static final long EXPIRATION = 3600L;
 
@@ -22,10 +27,14 @@ public class JwtTokenUtils {
   private static final long EXPIRATION_REMEMBER = 604800L;
 
   // 创建token
-  public static String createToken(String username, boolean isRememberMe) {
+  public static String createToken(
+      String username, Collection<? extends GrantedAuthority> authorityList, boolean isRememberMe) {
     long expiration = isRememberMe ? EXPIRATION_REMEMBER : EXPIRATION;
+    Map<String, Object> authorityMap = new HashMap<>(16);
+    authorityMap.put(AUTHORITY_CLAIMS, authorityList);
     return Jwts.builder()
         .signWith(SignatureAlgorithm.HS512, SECRET)
+        .setClaims(authorityMap)
         .setIssuer(ISS)
         .setSubject(username)
         .setIssuedAt(new Date())
@@ -45,5 +54,15 @@ public class JwtTokenUtils {
 
   private static Claims getTokenBody(String token) {
     return Jwts.parser().setSigningKey(SECRET).parseClaimsJws(token).getBody();
+  }
+
+  public static Collection<? extends GrantedAuthority> getAuthoritys(String token) {
+    List<LinkedHashMap> claims = getTokenBody(token).get(AUTHORITY_CLAIMS, List.class);
+    if (Objects.nonNull(claims)) {
+      return claims.stream()
+          .map(x -> new ScaffoldAuthority(x.get("value").toString()))
+          .collect(Collectors.toList());
+    }
+    return Collections.emptyList();
   }
 }

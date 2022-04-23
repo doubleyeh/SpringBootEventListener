@@ -34,6 +34,7 @@ public class ScaffoldUserDetailsService implements UserDetailsService {
       throw new UsernameNotFoundException("登录用户" + username + "不存在");
     }
 
-    return new AuthUser().setUserInfo(user.get()).setLoginTime(LocalDateTime.now());
+    User u = user.get();
+    return new AuthUser().setUserInfo(u).setLoginTime(LocalDateTime.now());
   }
 }

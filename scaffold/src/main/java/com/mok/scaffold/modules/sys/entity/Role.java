@@ -6,10 +6,9 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.Where;
 import org.hibernate.validator.constraints.Length;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
+import java.util.List;
 
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
@@ -30,4 +29,11 @@ public class Role extends BaseEntity {
 
   /** 禁用 启用 */
   private Boolean disabled;
+
+  @ManyToMany(fetch = FetchType.LAZY)
+  @JoinTable(
+      name = "sys_role_authority",
+      joinColumns = {@JoinColumn(name = "role_id")},
+      inverseJoinColumns = {@JoinColumn(name = "authority_id")})
+  private List<Authority> authorities;
 }

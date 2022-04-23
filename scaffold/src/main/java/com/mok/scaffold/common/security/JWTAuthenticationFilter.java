@@ -2,7 +2,6 @@ package com.mok.scaffold.common.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mok.scaffold.common.JwtTokenUtils;
-import com.mok.scaffold.common.ServletUtils;
 import com.mok.scaffold.common.entity.ResultInfo;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -55,8 +54,9 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     // 查看源代码会发现调用getPrincipal()方法会返回一个实现了`UserDetails`接口的对象
     // 所以就是JwtUser啦
     AuthUser jwtUser = (AuthUser) authResult.getPrincipal();
-    System.out.println("jwtUser:" + jwtUser.toString());
-    String token = JwtTokenUtils.createToken(jwtUser.getUsername(), false);
+
+    String token =
+        JwtTokenUtils.createToken(jwtUser.getUsername(), jwtUser.getAuthorities(), false);
     // 返回创建成功的token
     // 但是这里创建的token只是单纯的token
     // 按照jwt的规定，最后请求的格式应该是 `Bearer token`
@@ -69,6 +69,6 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
   protected void unsuccessfulAuthentication(
       HttpServletRequest request, HttpServletResponse response, AuthenticationException failed)
       throws IOException {
-    ServletUtils.render(request, response, ResultInfo.fail("用户名不存在或登录密码错误"));
+    ServletUtils.render(request, response, ResultInfo.fail("用户不存在或登录密码错误"));
   }
 }

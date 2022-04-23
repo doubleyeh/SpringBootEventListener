@@ -1,10 +1,12 @@
-package com.mok.scaffold.common;
+package com.mok.scaffold.common.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.http.MediaType;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class ServletUtils {
   /**
@@ -20,7 +22,8 @@ public class ServletUtils {
     response.setHeader(
         "Access-Control-Allow-Headers",
         "token, Accept, Origin, X-Requested-With, Content-Type, Last-Modified");
-    response.setHeader("Content-type", "application/json;charset=UTF-8");
+    response.setCharacterEncoding(StandardCharsets.UTF_8.displayName());
+    response.setHeader("Content-type", MediaType.APPLICATION_JSON_VALUE);
 
     ObjectMapper objectMapper = new ObjectMapper();
     response.getWriter().print(objectMapper.writeValueAsString(object));

@@ -1,8 +1,6 @@
 package com.mok.scaffold.config;
 
-import com.mok.scaffold.common.security.JWTAuthenticationFilter;
-import com.mok.scaffold.common.security.JWTAuthorizationFilter;
-import com.mok.scaffold.common.security.ScaffoldUserDetailsService;
+import com.mok.scaffold.common.security.*;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
@@ -44,7 +42,10 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         .authenticated()
         .and()
         .addFilter(new JWTAuthenticationFilter(authenticationManager()))
-        .addFilter(new JWTAuthorizationFilter(authenticationManager()));
+        .addFilter(new JWTAuthorizationFilter(authenticationManager()))
+        .exceptionHandling()
+        .authenticationEntryPoint(new JWTAuthenticationEntryPoint())
+        .accessDeniedHandler(new JWTAccessDeineHandler());
 
     // 禁用缓存
     http.headers().cacheControl();

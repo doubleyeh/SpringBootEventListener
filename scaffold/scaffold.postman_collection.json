@@ -115,7 +115,7 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:8080/scaffold/v1/sys/role/388895591322746880",
+									"raw": "http://localhost:8080/scaffold/v1/sys/role/389275641243107328",
 									"protocol": "http",
 									"host": [
 										"localhost"
@@ -126,7 +126,7 @@
 										"v1",
 										"sys",
 										"role",
-										"388895591322746880"
+										"389275641243107328"
 									]
 								}
 							},
@@ -158,6 +158,66 @@
 					]
 				}
 			]
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"e10adc3949ba59abbe56e057f20f883e\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/scaffold/v1/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"scaffold",
+						"v1",
+						"login"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImF1dGhvcml0eSI6W3sidmFsdWUiOiJyb2xlX2xpc3QiLCJhdXRob3JpdHkiOiJyb2xlX2xpc3QifV0sImlzcyI6InNhdGFuIiwiZXhwIjoxNjUwNjgyOTUyLCJpYXQiOjE2NTA2NzkzNTJ9.79nkPF2pQXBPg7V2POfNSpevh209t--zd1lkfE1iKecw23I3KbhlNE8bnLnHTyygGYSF17FRPxWPEc8l1aeJ5Q",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
 		}
 	]
 }
