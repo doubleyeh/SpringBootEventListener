@@ -1,6 +1,8 @@
 package com.mok.scaffold.common.security;
 
 import com.mok.scaffold.common.JwtTokenUtils;
+import com.mok.scaffold.common.entity.ResultInfo;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -29,7 +31,12 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
     if (tokenHeader == null || !tokenHeader.startsWith(JwtTokenUtils.TOKEN_PREFIX)) {
       chain.doFilter(request, response);
       return;
+    } else if (JwtTokenUtils.isExpiration(tokenHeader.replace(JwtTokenUtils.TOKEN_PREFIX, ""))) {
+      ServletUtils.render(
+          request, response, ResultInfo.fail(HttpStatus.UNAUTHORIZED, "登录已超时，请重新登录"));
+      return;
     }
+
     // 如果请求头中有token，则进行解析，并且设置认证信息
     SecurityContextHolder.getContext().setAuthentication(getAuthentication(tokenHeader));
     super.doFilterInternal(request, response, chain);
@@ -38,6 +45,7 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
   // 这里从token中获取用户信息并新建一个token
   private UsernamePasswordAuthenticationToken getAuthentication(String tokenHeader) {
     String token = tokenHeader.replace(JwtTokenUtils.TOKEN_PREFIX, "");
+
     String username = JwtTokenUtils.getUsername(token);
     if (username != null) {
       return new UsernamePasswordAuthenticationToken(

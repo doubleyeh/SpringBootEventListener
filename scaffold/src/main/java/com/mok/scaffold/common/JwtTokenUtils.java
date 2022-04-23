@@ -2,6 +2,7 @@ package com.mok.scaffold.common;
 
 import com.mok.scaffold.common.security.ScaffoldAuthority;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.security.core.GrantedAuthority;
@@ -49,7 +50,11 @@ public class JwtTokenUtils {
 
   // 是否已过期
   public static boolean isExpiration(String token) {
-    return getTokenBody(token).getExpiration().before(new Date());
+    try {
+      return getTokenBody(token).getExpiration().before(new Date());
+    } catch (ExpiredJwtException e) {
+      return true;
+    }
   }
 
   private static Claims getTokenBody(String token) {

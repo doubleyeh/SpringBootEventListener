@@ -17,6 +17,6 @@ public class JWTAuthenticationEntryPoint implements AuthenticationEntryPoint {
       AuthenticationException authException)
       throws IOException {
 
-    ServletUtils.render(request, response, ResultInfo.fail("您没有权限操作"));
+    ServletUtils.render(request, response, ResultInfo.fail("您还未登录，没有权限操作"));
   }
 }

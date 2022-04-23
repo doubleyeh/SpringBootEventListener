@@ -1,5 +1,6 @@
 package com.mok.scaffold.modules.sys.entity;
 
+import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.common.entity.BaseEntity;
 import lombok.*;
 import lombok.experimental.Accessors;
@@ -17,7 +18,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = User.TABLE_NAME)
-@Where(clause = " deleted = 0 ")
+@Where(clause = Constant.JPA_WHERE_CLAUSE)
 @Entity
 public class User extends BaseEntity {
   protected static final String TABLE_NAME = "sys_user";
