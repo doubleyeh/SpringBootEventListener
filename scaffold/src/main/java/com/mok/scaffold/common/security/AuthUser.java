@@ -7,7 +7,6 @@ import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
 import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import com.mok.scaffold.common.Constant;
 import com.mok.scaffold.modules.sys.entity.Role;
-import com.mok.scaffold.modules.sys.entity.User;
 import lombok.Data;
 import lombok.ToString;
 import lombok.experimental.Accessors;
@@ -29,7 +28,7 @@ import java.util.stream.Collectors;
 @ToString
 public class AuthUser implements UserDetails, CredentialsContainer, Serializable {
 
-  private User userInfo;
+  private LoginUser userInfo;
 
   @JsonDeserialize(using = LocalDateTimeDeserializer.class)
   @JsonSerialize(using = LocalDateTimeSerializer.class)

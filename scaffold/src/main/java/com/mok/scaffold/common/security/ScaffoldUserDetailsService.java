@@ -1,6 +1,5 @@
 package com.mok.scaffold.common.security;
 
-import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.service.UserService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,13 +27,13 @@ public class ScaffoldUserDetailsService implements UserDetailsService {
     }
 
     // 查出密码
-    Optional<User> user = userService.findByUserName(username);
+    Optional<LoginUser> user = userService.loadByUserName(username);
     if (!user.isPresent()) {
       log.info("登录用户：{} 不存在", username);
       throw new UsernameNotFoundException("登录用户" + username + "不存在");
     }
 
-    User u = user.get();
+    LoginUser u = user.get();
     return new AuthUser().setUserInfo(u).setLoginTime(LocalDateTime.now());
   }
 }

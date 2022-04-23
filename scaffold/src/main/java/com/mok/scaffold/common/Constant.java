@@ -15,5 +15,5 @@ public interface Constant {
   String API_PREFIX = "sys/";
 
   /** JPA统一软删除查询条件 */
-  String JPA_WHERE_CLAUSE = " where deleted = 0 ";
+  String JPA_WHERE_CLAUSE = " deleted = 0 ";
 }

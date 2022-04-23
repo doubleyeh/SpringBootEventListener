@@ -1,9 +1,11 @@
 package com.mok.scaffold.modules.sys.service;
 
+import com.mok.scaffold.common.security.LoginUser;
 import com.mok.scaffold.common.service.CurdServiceImpl;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.cglib.beans.BeanCopier;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +27,18 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
   @Override
   public Optional<User> findByUserName(@NonNull String userName) {
     return userRepository.findByUserNameEquals(userName);
+  }
+
+  @Override
+  public Optional<LoginUser> loadByUserName(String userName) {
+    Optional<User> opt = this.findByUserName(userName);
+    if (opt.isPresent()) {
+      BeanCopier copier = BeanCopier.create(User.class, LoginUser.class, false);
+      LoginUser loginUser = new LoginUser();
+      copier.copy(opt.get(), loginUser, null);
+      return Optional.of(loginUser);
+    }
+    return Optional.empty();
   }
 
   /**
