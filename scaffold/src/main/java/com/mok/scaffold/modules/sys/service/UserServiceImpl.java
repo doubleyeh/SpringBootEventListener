@@ -2,10 +2,10 @@ package com.mok.scaffold.modules.sys.service;
 
 import com.mok.scaffold.common.security.LoginUser;
 import com.mok.scaffold.common.service.CurdServiceImpl;
+import com.mok.scaffold.modules.sys.convert.UserConver;
 import com.mok.scaffold.modules.sys.entity.User;
 import com.mok.scaffold.modules.sys.repository.UserRepository;
 import lombok.AllArgsConstructor;
-import org.springframework.cglib.beans.BeanCopier;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +17,8 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
     implements UserService {
 
   private final UserRepository userRepository;
+
+  private final UserConver userConver;
 
   /**
    * 根据用户名查找用户信息
@@ -30,12 +32,10 @@ public class UserServiceImpl extends CurdServiceImpl<User, Long, UserRepository>
   }
 
   @Override
-  public Optional<LoginUser> loadByUserName(String userName) {
+  public Optional<LoginUser> loadByUserName(@NonNull String userName) {
     Optional<User> opt = this.findByUserName(userName);
     if (opt.isPresent()) {
-      BeanCopier copier = BeanCopier.create(User.class, LoginUser.class, false);
-      LoginUser loginUser = new LoginUser();
-      copier.copy(opt.get(), loginUser, null);
+      LoginUser loginUser = userConver.convert(opt.get());
       return Optional.of(loginUser);
     }
     return Optional.empty();
