@@ -1,5 +1,6 @@
 package com.mok.scaffold.common.security;
 
+import com.mok.scaffold.common.JwtProperties;
 import com.mok.scaffold.common.JwtTokenUtils;
 import com.mok.scaffold.common.entity.ResultInfo;
 import org.springframework.http.HttpStatus;
@@ -17,8 +18,12 @@ import java.io.IOException;
 /** 权限验证 */
 public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
 
-  public JWTAuthorizationFilter(AuthenticationManager authenticationManager) {
+  private final JwtTokenUtils jwtTokenUtils;
+
+  public JWTAuthorizationFilter(
+      AuthenticationManager authenticationManager, JwtTokenUtils jwtTokenUtils) {
     super(authenticationManager);
+    this.jwtTokenUtils = jwtTokenUtils;
   }
 
   @Override
@@ -26,12 +31,13 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
       HttpServletRequest request, HttpServletResponse response, FilterChain chain)
       throws IOException, ServletException {
 
-    String tokenHeader = request.getHeader(JwtTokenUtils.TOKEN_HEADER);
+    JwtProperties jwtProperties = jwtTokenUtils.getProperties();
+    String tokenHeader = request.getHeader(jwtProperties.getHeader());
     // 如果请求头中没有Authorization信息则直接放行了
-    if (tokenHeader == null || !tokenHeader.startsWith(JwtTokenUtils.TOKEN_PREFIX)) {
+    if (tokenHeader == null || !tokenHeader.startsWith(jwtProperties.getPrefix())) {
       chain.doFilter(request, response);
       return;
-    } else if (JwtTokenUtils.isExpiration(tokenHeader.replace(JwtTokenUtils.TOKEN_PREFIX, ""))) {
+    } else if (jwtTokenUtils.isExpiration(tokenHeader.replace(jwtProperties.getPrefix(), ""))) {
       ServletUtils.render(
           request, response, ResultInfo.fail(HttpStatus.UNAUTHORIZED, "登录已超时，请重新登录"));
       return;
@@ -44,12 +50,12 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
 
   // 这里从token中获取用户信息并新建一个token
   private UsernamePasswordAuthenticationToken getAuthentication(String tokenHeader) {
-    String token = tokenHeader.replace(JwtTokenUtils.TOKEN_PREFIX, "");
+    String token = tokenHeader.replace(jwtTokenUtils.getProperties().getPrefix(), "");
 
-    String username = JwtTokenUtils.getUsername(token);
+    String username = jwtTokenUtils.getUsername(token);
     if (username != null) {
       return new UsernamePasswordAuthenticationToken(
-          username, null, JwtTokenUtils.getAuthoritys(token));
+          username, null, jwtTokenUtils.getAuthoritys(token));
     }
     return null;
   }

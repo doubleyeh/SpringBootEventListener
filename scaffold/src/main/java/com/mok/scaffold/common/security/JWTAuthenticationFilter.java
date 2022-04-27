@@ -3,6 +3,7 @@ package com.mok.scaffold.common.security;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mok.scaffold.common.JwtTokenUtils;
 import com.mok.scaffold.common.entity.ResultInfo;
+import lombok.AllArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -16,13 +17,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 /** 登录验证 */
+@AllArgsConstructor
 public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilter {
 
   private final AuthenticationManager authenticationManager;
 
-  public JWTAuthenticationFilter(AuthenticationManager authenticationManager) {
-    this.authenticationManager = authenticationManager;
-  }
+  private final JwtTokenUtils jwtTokenUtils;
 
   @Override
   public Authentication attemptAuthentication(
@@ -55,13 +55,12 @@ public class JWTAuthenticationFilter extends UsernamePasswordAuthenticationFilte
     // 所以就是JwtUser啦
     AuthUser jwtUser = (AuthUser) authResult.getPrincipal();
 
-    String token =
-        JwtTokenUtils.createToken(jwtUser.getUsername(), jwtUser.getAuthorities(), false);
+    String token = jwtTokenUtils.generateToken(jwtUser.getUsername(), jwtUser.getAuthorities());
     // 返回创建成功的token
     // 但是这里创建的token只是单纯的token
     // 按照jwt的规定，最后请求的格式应该是 `Bearer token`
     // response.setHeader("token", JwtTokenUtils.TOKEN_PREFIX + token);
-    ServletUtils.render(request, response, ResultInfo.ok(JwtTokenUtils.TOKEN_PREFIX + token));
+    ServletUtils.render(request, response, ResultInfo.ok(token));
   }
 
   // 这是验证失败时候调用的方法

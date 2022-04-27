@@ -5,36 +5,33 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Data
+@Component
+@AllArgsConstructor
 public class JwtTokenUtils {
 
-  public static final String TOKEN_HEADER = "Authorization";
-  public static final String TOKEN_PREFIX = "Bearer ";
+  private final JwtProperties properties;
 
-  private static final String SECRET =
-      "kjalksjdflkajsldkhglkajslkdjflaksjdflakjsdlfjiueoriuoiuqweasldkjflj";
   private static final String ISS = "satan";
 
   private static final String AUTHORITY_CLAIMS = "authority";
 
-  // 过期时间是3600秒，既是1个小时
-  private static final long EXPIRATION = 3600L;
-
-  // 选择了记住我之后的过期时间为7天
-  private static final long EXPIRATION_REMEMBER = 604800L;
-
   // 创建token
-  public static String createToken(
-      String username, Collection<? extends GrantedAuthority> authorityList, boolean isRememberMe) {
-    long expiration = isRememberMe ? EXPIRATION_REMEMBER : EXPIRATION;
+  public String generateToken(
+      String username, Collection<? extends GrantedAuthority> authorityList) {
+    long expiration = this.properties.getExpired() * 60;
     Map<String, Object> authorityMap = new HashMap<>(16);
     authorityMap.put(AUTHORITY_CLAIMS, authorityList);
     return Jwts.builder()
-        .signWith(SignatureAlgorithm.HS512, SECRET)
+        .signWith(SignatureAlgorithm.HS512, this.properties.getSecret())
         .setClaims(authorityMap)
         .setIssuer(ISS)
         .setSubject(username)
@@ -44,12 +41,12 @@ public class JwtTokenUtils {
   }
 
   // 从token中获取用户名
-  public static String getUsername(String token) {
+  public String getUsername(String token) {
     return getTokenBody(token).getSubject();
   }
 
   // 是否已过期
-  public static boolean isExpiration(String token) {
+  public boolean isExpiration(String token) {
     try {
       return getTokenBody(token).getExpiration().before(new Date());
     } catch (ExpiredJwtException e) {
@@ -57,11 +54,11 @@ public class JwtTokenUtils {
     }
   }
 
-  private static Claims getTokenBody(String token) {
-    return Jwts.parser().setSigningKey(SECRET).parseClaimsJws(token).getBody();
+  private Claims getTokenBody(String token) {
+    return Jwts.parser().setSigningKey(this.properties.getSecret()).parseClaimsJws(token).getBody();
   }
 
-  public static Collection<? extends GrantedAuthority> getAuthoritys(String token) {
+  public Collection<? extends GrantedAuthority> getAuthoritys(String token) {
     List<LinkedHashMap> claims = getTokenBody(token).get(AUTHORITY_CLAIMS, List.class);
     if (Objects.nonNull(claims)) {
       return claims.stream()

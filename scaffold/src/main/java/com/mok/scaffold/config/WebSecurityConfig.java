@@ -1,5 +1,6 @@
 package com.mok.scaffold.config;
 
+import com.mok.scaffold.common.JwtTokenUtils;
 import com.mok.scaffold.common.security.*;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Configuration;
@@ -24,6 +25,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
   /** 登录处理 */
   private final ScaffoldUserDetailsService userDetailsService;
 
+  private final JwtTokenUtils jwtTokenUtils;
+
   /** 配置认证方式等 */
   @Override
   protected void configure(AuthenticationManagerBuilder auth) throws Exception {
@@ -41,8 +44,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         .anyRequest()
         .authenticated()
         .and()
-        .addFilter(new JWTAuthenticationFilter(authenticationManager()))
-        .addFilter(new JWTAuthorizationFilter(authenticationManager()))
+        .addFilter(new JWTAuthenticationFilter(authenticationManager(), jwtTokenUtils))
+        .addFilter(new JWTAuthorizationFilter(authenticationManager(), jwtTokenUtils))
         .exceptionHandling()
         .authenticationEntryPoint(new JWTAuthenticationEntryPoint())
         .accessDeniedHandler(new JWTAccessDeineHandler());

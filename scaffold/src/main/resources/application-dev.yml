@@ -37,3 +37,12 @@ decorator:
       logging: slf4j
       log-file: spy.log
       log-format: executionTime:%(executionTime) | sql:%(sqlSingleLine)
+jwt:
+  # 密钥
+  secret: dddddddddd0000000000pppppppppp
+  # 过期时间-分钟
+  expired: 60
+  # 前缀
+  prefix: Bearer
+  # 请求头
+  header: Authorization
