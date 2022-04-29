@@ -26,15 +26,11 @@
 									}
 								},
 								"url": {
-									"raw": "http://localhost:8080/scaffold/v1/sys/role",
-									"protocol": "http",
+									"raw": "{{url}}/sys/role",
 									"host": [
-										"localhost"
+										"{{url}}"
 									],
-									"port": "8080",
 									"path": [
-										"scaffold",
-										"v1",
 										"sys",
 										"role"
 									]
@@ -57,15 +53,11 @@
 									}
 								},
 								"url": {
-									"raw": "http://localhost:8080/scaffold/v1/sys/role",
-									"protocol": "http",
+									"raw": "{{url}}/sys/role",
 									"host": [
-										"localhost"
+										"{{url}}"
 									],
-									"port": "8080",
 									"path": [
-										"scaffold",
-										"v1",
 										"sys",
 										"role"
 									]
@@ -79,15 +71,11 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:8080/scaffold/v1/sys/role?page=0&size=10&roleName=a",
-									"protocol": "http",
+									"raw": "{{url}}/sys/role?page=0&size=10&roleName=a",
 									"host": [
-										"localhost"
+										"{{url}}"
 									],
-									"port": "8080",
 									"path": [
-										"scaffold",
-										"v1",
 										"sys",
 										"role"
 									],
@@ -115,15 +103,11 @@
 								"method": "GET",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:8080/scaffold/v1/sys/role/389275641243107328",
-									"protocol": "http",
+									"raw": "{{url}}/sys/role/389275641243107328",
 									"host": [
-										"localhost"
+										"{{url}}"
 									],
-									"port": "8080",
 									"path": [
-										"scaffold",
-										"v1",
 										"sys",
 										"role",
 										"389275641243107328"
@@ -138,15 +122,11 @@
 								"method": "DELETE",
 								"header": [],
 								"url": {
-									"raw": "http://localhost:8080/scaffold/v1/sys/role/388895591322746880",
-									"protocol": "http",
+									"raw": "{{url}}/sys/role/388895591322746880",
 									"host": [
-										"localhost"
+										"{{url}}"
 									],
-									"port": "8080",
 									"path": [
-										"scaffold",
-										"v1",
 										"sys",
 										"role",
 										"388895591322746880"
@@ -157,11 +137,57 @@
 						}
 					]
 				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
 			]
 		},
 		{
 			"name": "login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);\r",
+							"console.log(jsonData)\r",
+							"postman.setEnvironmentVariable(\"token\", jsonData.body.token);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"request": {
+				"auth": {
+					"type": "noauth"
+				},
 				"method": "POST",
 				"header": [],
 				"body": {
@@ -174,16 +200,29 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/scaffold/v1/login",
-					"protocol": "http",
+					"raw": "{{url}}/login",
 					"host": [
-						"localhost"
+						"{{url}}"
 					],
-					"port": "8080",
 					"path": [
-						"scaffold",
-						"v1",
 						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/logout",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"logout"
 					]
 				}
 			},
@@ -195,7 +234,7 @@
 		"bearer": [
 			{
 				"key": "token",
-				"value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImF1dGhvcml0eSI6W3sidmFsdWUiOiJyb2xlX2xpc3QiLCJhdXRob3JpdHkiOiJyb2xlX2xpc3QifV0sImlzcyI6InNhdGFuIiwiZXhwIjoxNjUwNjgyOTUyLCJpYXQiOjE2NTA2NzkzNTJ9.79nkPF2pQXBPg7V2POfNSpevh209t--zd1lkfE1iKecw23I3KbhlNE8bnLnHTyygGYSF17FRPxWPEc8l1aeJ5Q",
+				"value": "{{token}}",
 				"type": "string"
 			}
 		]

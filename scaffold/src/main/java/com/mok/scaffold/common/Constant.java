@@ -16,4 +16,7 @@ public interface Constant {
 
   /** JPA统一软删除查询条件 */
   String JPA_WHERE_CLAUSE = " deleted = 0 ";
+
+  /** Redis key generator */
+  String REDIS_KEY_GENERATOR = "redisKey";
 }

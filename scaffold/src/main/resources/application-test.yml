@@ -1,7 +1,32 @@
 server:
   address: 0.0.0.0
   port: 8081
+  undertow:
+    accesslog:
+      enabled: false
+    threads:
+      io: 8
+      worker: 256
+    max-http-post-size: 4MB
+    buffer-size: 1024
+    direct-buffers: true
 spring:
+  data:
+    redis:
+      repositories:
+        enabled: false
+  redis:
+    database: 0
+    host: localhost
+    port: 6379
+    password:
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1
+        max-idle: 8
+        min-idle: 0
   datasource:
     url: jdbc:p6spy:postgresql://localhost:5432/scaffold
     username: postgres

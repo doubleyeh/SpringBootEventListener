@@ -26,6 +26,7 @@ public class ServletUtils {
     response.setHeader("Content-type", MediaType.APPLICATION_JSON_VALUE);
 
     ObjectMapper objectMapper = new ObjectMapper();
-    response.getWriter().print(objectMapper.writeValueAsString(object));
+    String val = objectMapper.writeValueAsString(object);
+    response.getWriter().print(val);
   }
 }

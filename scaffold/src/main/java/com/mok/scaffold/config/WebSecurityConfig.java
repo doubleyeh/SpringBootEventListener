@@ -4,6 +4,7 @@ import com.mok.scaffold.common.JwtTokenUtils;
 import com.mok.scaffold.common.security.*;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -27,6 +28,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
   private final JwtTokenUtils jwtTokenUtils;
 
+  private final RedisTemplate<String, Object> redisTemplate;
+
   /** 配置认证方式等 */
   @Override
   protected void configure(AuthenticationManagerBuilder auth) throws Exception {
@@ -44,11 +47,18 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         .anyRequest()
         .authenticated()
         .and()
-        .addFilter(new JWTAuthenticationFilter(authenticationManager(), jwtTokenUtils))
-        .addFilter(new JWTAuthorizationFilter(authenticationManager(), jwtTokenUtils))
+        .addFilter(
+            new JWTAuthenticationFilter(authenticationManager(), jwtTokenUtils, redisTemplate))
+        .addFilter(
+            new JWTAuthorizationFilter(authenticationManager(), jwtTokenUtils, redisTemplate))
         .exceptionHandling()
         .authenticationEntryPoint(new JWTAuthenticationEntryPoint())
-        .accessDeniedHandler(new JWTAccessDeineHandler());
+        .accessDeniedHandler(new JWTAccessDeineHandler())
+        .and()
+        .logout() // 退出
+        .addLogoutHandler(new CustomizeLogoutHandler(redisTemplate, jwtTokenUtils))
+        .permitAll() // 允许所有用户
+        .logoutSuccessHandler(new CustomizeLogoutSuccessHandler()); // 退出成功处理逻辑
 
     // 禁用缓存
     http.headers().cacheControl();

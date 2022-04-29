@@ -21,6 +21,7 @@ import java.util.List;
 @Where(clause = Constant.JPA_WHERE_CLAUSE)
 @Entity
 public class User extends BaseEntity {
+  public static final String CACHE_NAME = "user";
   protected static final String TABLE_NAME = "sys_user";
 
   @Column(length = 64)

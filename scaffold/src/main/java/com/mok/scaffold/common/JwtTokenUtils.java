@@ -1,17 +1,15 @@
 package com.mok.scaffold.common;
 
-import com.mok.scaffold.common.security.ScaffoldAuthority;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.springframework.security.core.GrantedAuthority;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.Date;
 
 @Data
 @Component
@@ -19,24 +17,26 @@ import java.util.stream.Collectors;
 public class JwtTokenUtils {
 
   private final JwtProperties properties;
+  private final Environment env;
 
   private static final String ISS = "satan";
 
   private static final String AUTHORITY_CLAIMS = "authority";
 
-  // 创建token
-  public String generateToken(
-      String username, Collection<? extends GrantedAuthority> authorityList) {
-    long expiration = this.properties.getExpired() * 60;
-    Map<String, Object> authorityMap = new HashMap<>(16);
-    authorityMap.put(AUTHORITY_CLAIMS, authorityList);
+  /**
+   * 创建token
+   *
+   * @param username 用户名
+   * @return Token
+   */
+  public String generateToken(String username) {
+    System.out.println(System.currentTimeMillis());
     return Jwts.builder()
         .signWith(SignatureAlgorithm.HS512, this.properties.getSecret())
-        .setClaims(authorityMap)
         .setIssuer(ISS)
         .setSubject(username)
         .setIssuedAt(new Date())
-        .setExpiration(new Date(System.currentTimeMillis() + expiration * 1000))
+        .setExpiration(new Date(System.currentTimeMillis() + getExpiredSecond() * 1000))
         .compact();
   }
 
@@ -58,13 +58,12 @@ public class JwtTokenUtils {
     return Jwts.parser().setSigningKey(this.properties.getSecret()).parseClaimsJws(token).getBody();
   }
 
-  public Collection<? extends GrantedAuthority> getAuthoritys(String token) {
-    List<LinkedHashMap> claims = getTokenBody(token).get(AUTHORITY_CLAIMS, List.class);
-    if (Objects.nonNull(claims)) {
-      return claims.stream()
-          .map(x -> new ScaffoldAuthority(x.get("value").toString()))
-          .collect(Collectors.toList());
-    }
-    return Collections.emptyList();
+  /**
+   * 秒
+   *
+   * @return 过期时间
+   */
+  public long getExpiredSecond() {
+    return this.properties.getExpired() * 60;
   }
 }
