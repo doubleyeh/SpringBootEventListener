@@ -10,6 +10,8 @@ server:
     max-http-post-size: 4MB
     buffer-size: 1024
     direct-buffers: true
+  #开启优雅关闭
+  shutdown: graceful
 spring:
   data:
     redis:

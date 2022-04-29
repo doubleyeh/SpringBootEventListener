@@ -41,7 +41,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     http.cors().and().csrf().disable();
     http.authorizeRequests()
         // 放行接口
-        .antMatchers()
+        .antMatchers("/actuator/*")
         .permitAll()
         // 除上面外的所有请求全部需要鉴权认证
         .anyRequest()

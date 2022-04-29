@@ -10,7 +10,12 @@ server:
     max-http-post-size: 4MB
     buffer-size: 1024
     direct-buffers: true
+  #开启优雅关闭
+  shutdown: graceful
 spring:
+  # 关闭的缓冲时间
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
   data:
     redis:
       repositories:
